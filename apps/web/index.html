@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fa">
+    <meta name="description" content="A thoughtful workspace for organizing your job search.">
+    <title>Orbit — Job Application Tracker</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="Orbit home">
+          <span class="brand-mark" aria-hidden="true">o</span>
+          <span>orbit<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="navigation" aria-label="Main navigation">
+          <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-link" data-view="applications"><span class="nav-icon">▤</span>Applications<span class="nav-count" id="application-count">0</span></button>
+          <button class="nav-link" data-view="pipeline"><span class="nav-icon">▥</span>Pipeline</button>
+          <button class="nav-link" data-view="tasks"><span class="nav-icon">✓</span>Tasks<span class="nav-count task-count" id="task-count">0</span></button>
+          <button class="nav-link" data-view="analytics"><span class="nav-icon">↗</span>Analytics</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="goal-card">
+            <div class="goal-icon">✳</div>
+            <strong>Keep your momentum</strong>
+            <p>Small steps add up. You’re doing great.</p>
+            <div class="goal-progress"><span id="goal-progress"></span></div>
+            <div class="goal-caption"><span>This week</span><span id="goal-caption">0 / 5 applications</span></div>
+          </div>
+          <div class="profile">
+            <div class="avatar">A</div>
+            <div class="profile-copy"><strong>Alex Morgan</strong><span>Personal workspace</span></div>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+          <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="global-search" type="search" placeholder="Search applications..." aria-label="Search applications">
+              <kbd>⌘ K</kbd>
+            </label>
+            <button class="icon-button notification-button" aria-label="Upcoming tasks" data-view="tasks">♧<span class="notification-dot"></span></button>
+            <button class="avatar top-avatar" aria-label="Account">A</button>
+          </div>
+        </header>
+
+        <section class="page-content" id="page-content" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <dialog class="modal" id="application-modal">
+      <form id="application-form" method="dialog">
+        <div class="modal-heading">
+          <div><span class="eyebrow">YOUR NEXT OPPORTUNITY</span><h2>Add an application</h2></div>
+          <button type="button" class="modal-close" data-close="application-modal" aria-label="Close">×</button>
+        </div>
+        <div class="form-grid">
+          <label class="field full-field">Role title<input name="roleTitle" required maxlength="100" placeholder="e.g. Product Designer"></label>
+          <label class="field">Company<input name="company" required maxlength="100" placeholder="e.g. Linear"></label>
+          <label class="field">Location<input name="location" maxlength="100" placeholder="Remote, New York..."></label>
+          <label class="field">Stage<select name="stage"><option value="SAVED">Saved</option><option value="APPLIED">Applied</option><option value="OA">Assessment</option><option value="INTERVIEW">Interview</option><option value="OFFER">Offer</option><option value="REJECTED">Rejected</option></select></label>
+          <label class="field">Source<input name="source" maxlength="80" placeholder="LinkedIn, referral..."></label>
+          <label class="field full-field">Job posting URL<input name="url" type="url" maxlength="500" placeholder="https://..."></label>
+          <label class="field full-field">Job description <span class="optional">(optional — we’ll find keywords)</span><textarea name="jdText" rows="3" maxlength="10000" placeholder="Paste the job description here..."></textarea></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="button button-quiet" data-close="application-modal">Cancel</button><button type="submit" class="button button-primary">Save application <span>↗</span></button></div>
+      </form>
+    </dialog>
+
+    <dialog class="modal modal-small" id="task-modal">
+      <form id="task-form" method="dialog">
+        <div class="modal-heading">
+          <div><span class="eyebrow">STAY ON TRACK</span><h2>Add a task</h2></div>
+          <button type="button" class="modal-close" data-close="task-modal" aria-label="Close">×</button>
+        </div>
+        <div class="form-grid">
+          <label class="field full-field">Task<input name="title" required maxlength="120" placeholder="e.g. Send a thank-you note"></label>
+          <label class="field full-field">Related application<select name="applicationId" id="task-application"></select></label>
+          <label class="field full-field">Due date<input name="dueAt" type="datetime-local" required></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="button button-quiet" data-close="task-modal">Cancel</button><button type="submit" class="button button-primary">Add task <span>↗</span></button></div>
+      </form>
+    </dialog>
+
+    <input id="csv-input" type="file" accept=".csv,text/csv" hidden>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
